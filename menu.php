@@ -66,7 +66,7 @@ if (!isset($_SESSION['user_id'])) {
         </div>
         <div class="restaurant-grid" id="menuGrid">
             <?php
-            if ($con && !$con->connect_error) {
+            if ($con) {
                 $result = $con->query("SELECT * FROM menu_items ORDER BY id DESC");
                 if ($result && $result->num_rows > 0) {
                     while ($row = $result->fetch_assoc()):
